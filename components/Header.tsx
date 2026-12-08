@@ -82,10 +82,10 @@ export function Header() {
         >
           {[
             ...links,
-            { label: "My account", view: "customer" as string },
-            { label: "Admin demo", view: "admin" as string },
+            { label: "My account", view: "/" as string },
+            { label: "Admin demo", view: "/" as string },
           ].map((link) => (
-            <button
+            <Link href={link.view}
               key={link.label}
               className={`rounded-lg px-3 py-3 text-left font-medium ${overHero ? "hover:bg-white/10" : "hover:bg-[#f7f8f6]"}`}
               onClick={() => {
@@ -94,7 +94,7 @@ export function Header() {
               }}
             >
               {link.label}
-            </button>
+            </Link>
           ))}
           <button
             onClick={() => {
